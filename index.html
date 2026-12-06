@@ -14,6 +14,9 @@
 <meta property="og:description" content="M.S. student at Korea University, DAIS Lab. Adaptive intelligence and lifelong learning AI systems.">
 <meta property="og:url" content="https://wonjunchoi23.github.io/">
 <meta property="og:image" content="https://wonjunchoi23.github.io/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wonjun Choi — DAIS Lab, Korea University">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://wonjunchoi23.github.io/">
@@ -22,32 +25,37 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
 <style>
   :root {
     /* palette follows the DAIS Lab site (dais-ku.github.io) */
     --bg: #fafcfb;
-    --bg-rgb: 250, 252, 251;
+    --bg-rgb: 250, 252, 251;      /* --bg as r, g, b, for rgba() */
     --bg-2: #e9f0ef;
     --surface: #f3f7f4;
     --fg: #141715;
     --fg-2: #39413c;
     --muted: #5f6a64;
-    --muted-light: #808b85;
-    --muted-faint: #aab2ad;   /* ongoing / de-emphasised work */
-
-    /* how opaque the centre column is over the graph (1 = fully solid) */
-    --sheet-alpha: .87;
+    --muted-light: #69746e;   /* dates, footer, under-review entries: the lightest grey that still reads (4.7:1) */
     --accent: #5e917e;
+    --accent-text: #477a66;   /* --accent darkened for small text (4.8:1): venue, award label, author markers */
+    --accent-rgb: 94, 145, 126;   /* --accent as r, g, b, for rgba() */
     --accent-light: #a7c1a8;
     --accent-dark: #50645b;
-    --award: #7ea896;         /* paler sage for the Best Paper label */
     --accent-pale: #d4ddd6;
     --border: #ccd6d0;
 
-    /* KU crimson (PANTONE 202 C, #790030) mixed 35% into --fg — used only for
-       the school name in Education, a subtle brand tint over near-black. */
-    --school: #370f1e;
+    /* KU crimson (PANTONE 202 C, #790030) mixed 60% into --fg — used only for
+       the school name in Education: clearly crimson, but darker than the brand colour. */
+    --school: #510925;
+
+    /* how opaque the centre column is over the graph (1 = fully solid) */
+    --sheet-alpha: .87;
+
+    /* font stacks, loaded from Google Fonts in <head> */
+    --font-sans: "Lato", Verdana, Helvetica, "Pretendard", sans-serif;
+    --font-serif: "Source Serif 4", Georgia, serif;          /* paper titles, venues, award label */
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;   /* Paper·Code·Poster, dot-nav labels */
   }
 
   * { box-sizing: border-box; }
@@ -56,7 +64,7 @@
     margin: 0;
     background: var(--bg);
     color: var(--fg);
-    font-family: "Lato", Verdana, Helvetica, "Pretendard", sans-serif;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     line-height: 1.55;
   }
@@ -123,8 +131,11 @@
   /* research line under the role — a step smaller and quieter */
   .tagline-sub { display: block; font-size: .93em; font-style: italic; color: var(--muted); }
 
+  /* Once pinned, the icon row sits on the name's line at the right edge of the
+     text column (or stays under the name where the two don't fit side by
+     side). JS moves it there with a transform. */
   .links {
-    margin-top: 30px;
+    margin-top: 27px;          /* JS-driven (LINKS_GAP) */
     display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;
     transform-origin: center top;
   }
@@ -140,15 +151,15 @@
   /* The pinned name's own backdrop — sized to the collapsed header, so it only
      ever paints behind it, never over the full-height hero. Deliberately has
      no bottom rule: it should read as the page continuing, not as a toolbar.
-     Slightly more solid than the sheet so text sliding under doesn't ghost. */
+     Fully opaque, so text scrolling under the name never shows through it. */
   .bar-bg {
     position: fixed; top: 0; left: 0; right: 0; z-index: 5;
-    height: 80px;              /* JS-driven */
+    height: 82px;              /* JS-driven */
     /* fades out over its last stretch rather than ending on a hard edge —
        a clean horizontal cut across the page is what reads as a toolbar */
     background: linear-gradient(to bottom,
-      rgba(var(--bg-rgb), calc(var(--sheet-alpha) + .06)) 0,
-      rgba(var(--bg-rgb), calc(var(--sheet-alpha) + .06)) calc(100% - 30px),
+      var(--bg) 0,
+      var(--bg) calc(100% - 30px),
       rgba(var(--bg-rgb), 0) 100%);
     opacity: 0;                /* JS-driven */
     pointer-events: none;
@@ -206,12 +217,12 @@
 
   h2 {
     margin: 0 0 18px;
-    font-size: 10px; font-weight: 600;
-    letter-spacing: .26em; text-transform: uppercase;
+    font-size: 11.5px; font-weight: 600;
+    letter-spacing: .22em; text-transform: uppercase;
     color: var(--muted);
   }
 
-  .lead { margin: 0 0 12px; font-size: .88rem; font-weight: 400; line-height: 1.7; color: var(--fg-2); }
+  .lead { margin: 0 0 12px; font-size: 1rem; font-weight: 400; line-height: 1.65; color: var(--fg-2); }
   .lead:last-of-type { margin-bottom: 0; }
   /* links sit a step heavier than their surrounding text */
   .lead a, .news a {
@@ -228,19 +239,24 @@
   }
   .news a.bare:hover { color: var(--accent); }
 
-  /* education links (school name + department) follow the publication title:
-     no visible underline at rest, a soft accent hint on hover */
-  .entry a {
-    color: inherit; font-weight: inherit; text-decoration: none;
+  /* Quiet links: paper titles, co-authors (plus the owner's own name, which
+     isn't a link but shares the hover), venues, Paper·Code·Poster and the
+     education links (school + department). No underline at rest; on hover the
+     text turns accent over a soft accent rule. Venue and Paper·Code·Poster set
+     their own hover further down. */
+  .pub h3 a, .authors a, .authors .me, .venue a, .pub-links a, .entry a {
+    text-decoration: none;
     border-bottom: 1px solid transparent;
     transition: color .2s, border-color .2s;
   }
-  .entry a:hover { color: var(--accent); border-bottom-color: var(--accent-pale); }
+  .pub h3 a:hover, .authors a:hover, .authors .me:hover, .entry a:hover {
+    color: var(--accent); border-bottom-color: var(--accent-pale);
+  }
 
   /* about: portrait left, text right */
   .about-grid {
     display: grid;
-    grid-template-columns: minmax(0, 123px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
     gap: clamp(24px, 3.6vw, 46px);
     align-items: center;
   }
@@ -263,116 +279,126 @@
   }
   .portrait-ph code { font-size: 11px; color: var(--accent-dark); }
 
-  /* News scrolls on its own once it outgrows a few items, so the section never
-     pushes the rest of the page down. A thin sage scrollbar hints there's more. */
-  .news {
-    list-style: none; margin: 0; padding: 0;
-    max-height: 320px; overflow-y: auto;
-    padding-right: 10px;
-    scrollbar-width: thin;
-    scrollbar-color: var(--accent-pale) transparent;
-    overscroll-behavior: contain;
+  /* Folding blocks (native <details>): "Under review" and "Earlier" news.
+     The marker is a chevron that turns down when the block is open. */
+  .fold > summary { display: inline-block; list-style: none; cursor: pointer; transition: color .2s; }
+  .fold > summary::-webkit-details-marker { display: none; }
+  .fold > summary::before {
+    content: ""; display: inline-block; vertical-align: middle;
+    width: .4em; height: .4em; margin: 0 .6em 0 .1em;
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: translateY(-.08em) rotate(-45deg);
+    transition: transform .2s;
   }
-  .news::-webkit-scrollbar { width: 6px; }
-  .news::-webkit-scrollbar-thumb { background: var(--accent-pale); border-radius: 3px; }
-  .news::-webkit-scrollbar-thumb:hover { background: var(--accent-light); }
-  .news::-webkit-scrollbar-track { background: transparent; }
-  .news li { display: grid; grid-template-columns: 88px 1fr; gap: 18px; padding: 11px 0; border-bottom: 1px dashed var(--border); font-size: .88rem; }
+  .fold[open] > summary::before { transform: translateY(-.18em) rotate(45deg); }
+
+  /* News never scrolls on its own: a nested scroller traps the page scroll on
+     touch screens and cuts items in half. The newest items are listed; older
+     ones fold into an "Earlier" block below them. */
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li { display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px dashed var(--border); font-size: .93rem; }
   .news li:last-child { border-bottom: 0; }
-  .news time { font-variant-numeric: tabular-nums; font-size: 11px; letter-spacing: .06em; color: var(--muted-light); padding-top: 4px; }
+  .news time { font-variant-numeric: tabular-nums; font-size: 12px; letter-spacing: .06em; color: var(--muted-light); padding-top: 3px; }
+  .news-more { border-top: 1px dashed var(--border); padding-top: 12px; }
+  .news-more summary { font-size: 12px; letter-spacing: .06em; color: var(--muted); }
+  .news-more summary:hover { color: var(--accent); }
+  .news-more .news { margin-top: 2px; }
   .news p { margin: 0; color: var(--fg-2); font-weight: 400; }
+  /* where a line has to wrap, don't leave a single word on the last one */
+  .lead, .news p, .pub h3 { text-wrap: pretty; }
 
   /* No card, no pills — venue and links are set apart by weight and colour. */
-  .pub + .pub { margin-top: 26px; }
-  .pub h3 { margin: 0 0 6px; font-family: "Source Serif 4", Georgia, serif; font-size: 1.06rem; font-weight: 600; line-height: 1.4; }
-  .pub h3 a { text-decoration: none; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
-  .pub h3 a:hover { color: var(--accent); border-bottom-color: var(--accent-pale); }
-  .authors { margin: 0 0 7px; font-size: .84rem; font-weight: 400; color: var(--muted); }
+  .pub + .pub { margin-top: 30px; }
+  .pub h3 { margin: 0 0 6px; font-family: var(--font-serif); font-size: 1.13rem; font-weight: 600; line-height: 1.4; }
+  .authors { margin: 0 0 7px; font-size: .93rem; font-weight: 400; color: var(--muted); }
   .authors b { font-weight: 700; color: var(--fg-2); }
-  .authors sup { font-weight: 600; color: var(--accent); }
-  /* linked co-authors and the owner's own name share the title-link hover; the owner's isn't a link */
-  .authors a, .authors .me { text-decoration: none; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
-  .authors a:hover, .authors .me:hover { color: var(--accent); border-bottom-color: var(--accent-pale); }
+  .authors sup { font-weight: 600; color: var(--accent-text); }
   /* venue in Source Serif 4; Paper·Code·Poster in IBM Plex Mono, a step smaller
      than the body, with thin middot separators between the links only. */
-  .venue { font-family: "Source Serif 4", Georgia, serif; font-size: .84rem; font-weight: 600; letter-spacing: .01em; color: var(--accent); margin-right: 14px; }
-  .venue a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .2s; }
-  .venue a:hover { border-bottom-color: var(--accent-pale); }
+  .venue { font-family: var(--font-serif); font-size: .93rem; font-weight: 600; letter-spacing: .01em; color: var(--accent-text); margin-right: 14px; }
+  .venue a:hover { border-bottom-color: var(--accent-light); }   /* already accent: only the rule appears */
   .pub-links { display: inline-flex; align-items: baseline; flex-wrap: wrap; }
   .pub-links a {
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: .74rem; font-weight: 500; letter-spacing: .01em;
-    color: var(--fg-2); text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: color .2s, border-color .2s;
+    font-family: var(--font-mono);
+    font-size: .8rem; font-weight: 500; letter-spacing: .01em;
+    color: var(--fg-2);
   }
   .pub-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
   /* the middot is its own element, not part of any anchor, so the link and its
      underline cover only the label text (Paper / Code / Poster). */
   .pub-links .sep { margin: 0 9px; color: var(--muted-light); font-weight: 400; }
-  /* award label after the links: italic Source Serif 4 like the venue, in a
-     paler sage; the ☆ stays upright. */
-  .pub-links .sep--award { color: var(--award); }
-  .award { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-size: .84rem; font-weight: 600; color: var(--award); white-space: nowrap; }
+  /* award label after the links: Source Serif 4 in the venue's colour, set
+     apart by the italic; the ☆ stays upright. */
+  .pub-links .sep--award { color: var(--accent-light); }
+  .award { font-family: var(--font-serif); font-style: italic; font-size: .93rem; font-weight: 600; color: var(--accent-text); white-space: nowrap; }
   .award .star { font-style: normal; margin-right: 3px; }
-  .pub-note { margin: 12px 0 0; font-size: .72rem; color: var(--muted-light); }
+  .pub-note { margin: 12px 0 0; font-size: .8rem; color: var(--muted-light); }
   .pub-legend { margin-top: 23px; }
-  .pub-note sup { color: var(--accent); }
+  .pub-note sup { color: var(--accent-text); }
 
-  /* ongoing / in-progress work — the whole entry sits in a light grey, so it
-     reads as not-yet-published. The author's own name keeps its bold weight but
-     takes the same grey (no darker highlight). */
+  /* ongoing / in-progress work — the whole entry sits in grey and a step
+     smaller, so it reads as not-yet-published while staying legible. The
+     author's own name keeps its bold weight but takes the same grey. */
   .pub--ongoing h3,
   .pub--ongoing .authors,
   .pub--ongoing .venue,
   .pub--ongoing .authors b,
-  .pub--ongoing .authors sup { color: var(--muted-faint); }
+  .pub--ongoing .authors sup { color: var(--muted-light); }
   /* tighter line spacing for not-yet-published entries */
   .pub--ongoing { line-height: 1.05; }
-  .pub--ongoing h3 { margin-bottom: 0; line-height: 1.1; }
-  .pub--ongoing .authors { margin-bottom: 0; }
+  .pub--ongoing h3 { font-size: 1rem; margin-bottom: 0; line-height: 1.1; }
+  .pub--ongoing .authors { font-size: .88rem; margin-bottom: 0; }
 
-  /* "Under review" toggle below the published list (native <details>); the
-     label is set like a paper title in the award colour (hint in italic), marker hidden. */
-  .pub-more { margin-top: 26px; }
+  /* "Under review" toggle below the published list (a .fold block). The label
+     is set at paper-title size in the accent text colour, so it reads as
+     something to click. */
+  .pub-more { margin-top: 30px; }
   .pub-more summary {
-    display: inline-block; list-style: none; cursor: pointer;
     font-size: 1.05rem; font-weight: 600; line-height: 1.4; letter-spacing: -.01em;
-    color: var(--award);
+    color: var(--accent-text);
   }
-  .pub-more summary .hint { margin-left: 6px; font-size: .78rem; font-weight: 400; font-style: italic; }
-  .pub-more summary::-webkit-details-marker { display: none; }
+  .pub-more summary:hover { color: var(--accent); }
   .pub-more summary + .pub { margin-top: 16px; }
   .pub-more .pub + .pub { margin-top: 4px; }
 
   .entry { display: grid; grid-template-columns: 1fr auto; gap: 7px 22px; padding: 13px 0; border-bottom: 1px dashed var(--border); }
   .entry:last-child { border-bottom: 0; }
   .entry:first-of-type { padding-top: 0; }
-  .entry h3 { grid-column: 1; margin: 0; font-size: .91rem; font-weight: 600; }
-  .entry .when { grid-column: 2; grid-row: 1; font-size: 11px; letter-spacing: .05em; color: var(--muted-light); font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 3px; }
-  .entry .what { grid-column: 1 / -1; margin: 0; font-size: .85rem; font-weight: 400; color: var(--fg-2); }
-  .entry .meta { grid-column: 1 / -1; margin: 3px 0 0; font-size: .76rem; color: var(--muted); }
+  .entry h3 { grid-column: 1; margin: 0; font-size: 1rem; font-weight: 600; }
+  .entry .when { grid-column: 2; grid-row: 1; font-size: 12.5px; letter-spacing: .05em; color: var(--muted-light); font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 3px; }
+  .entry .what { grid-column: 1 / -1; margin: 0; font-size: .95rem; font-weight: 400; color: var(--fg-2); }
+  .entry .meta { grid-column: 1 / -1; margin: 3px 0 0; font-size: .84rem; color: var(--muted); }
 
   /* school name in Education carries the KU brand tint; its link keeps the
      crimson on hover (only the soft underline appears), rather than turning
      accent-green like the department links do. */
   #eduList .entry h3 { color: var(--school); }
-  #eduList .entry h3 a:hover { color: inherit; border-bottom-color: var(--accent-pale); }
+  #eduList .entry h3 a:hover { color: inherit; }
 
-  footer { padding: 28px 0 39px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted-light); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer { padding: 28px 0 39px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted-light); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   footer a { text-decoration: none; }
   footer a:hover { color: var(--accent); }
 
-  /* Scroll reveal, gated on .js so text is never hidden without scripting. */
-  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.22,.9,.3,1), transform .7s cubic-bezier(.22,.9,.3,1); }
-  .js .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+  /* Scroll reveal, gated on .js so text is never hidden without scripting.
+     The rise is on the children, not the section: the section's own box is
+     what anchor jumps aim at, and a shifted box would make them overshoot. */
+  .js .reveal { opacity: 0; transition: opacity .7s cubic-bezier(.22,.9,.3,1); }
+  .js .reveal > * { transform: translateY(18px); transition: transform .7s cubic-bezier(.22,.9,.3,1); }
+  .js .reveal.in { opacity: 1; }
+  .js .reveal.in > * { transform: none; }
+  /* printing shouldn't depend on which sections were scrolled past */
+  @media print, (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; transition: none; }
+    .js .reveal > * { transform: none; transition: none; }
+  }
 
   /* ---------- section dot-rail nav ---------- *
    * A restrained scrollspy: a dot per section on the right margin. The dot for
    * the section in view fills sage; a very faint label slides in beside it.
    * Hidden over the hero, it fades in once you start reading.                 */
-  section[id] { scroll-margin-top: 92px; }
+  /* anchor jumps (dot nav, "Scroll") and keyboard focus stop just below the
+     pinned header; measureHeader() keeps --bar-h at its real height */
+  html { scroll-padding-top: var(--bar-h, 60px); }
   .dotnav {
     position: fixed; right: clamp(14px, 2.4vw, 30px); top: 50%; transform: translateY(-50%);
     z-index: 6; display: flex; flex-direction: column; gap: 18px;
@@ -386,21 +412,30 @@
     transition: background .2s, opacity .2s, inset .2s, box-shadow .2s;
   }
   .dotnav a:hover::after { opacity: .9; background: var(--accent); }
-  .dotnav a.active::after { opacity: 1; background: var(--accent); inset: 0; box-shadow: 0 0 0 3px rgba(94,145,126,.16); }
-  /* labels are deliberately very faint — a whisper of a cue, not a menu */
+  .dotnav a.active::after { opacity: 1; background: var(--accent); inset: 0; box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .16); }
+  /* labels stay quiet (small mono caps) but dark enough to read */
   .dotnav a .lbl {
     position: absolute; right: 20px; top: 50%; transform: translateY(-50%) translateX(6px);
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
     color: var(--muted-light); white-space: nowrap;
     opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none;
   }
-  .dotnav a:hover .lbl { opacity: .5; transform: translateY(-50%) translateX(0); }
-  .dotnav a.active .lbl { opacity: .3; transform: translateY(-50%) translateX(0); }
+  .dotnav a:hover .lbl { opacity: 1; transform: translateY(-50%) translateX(0); }
+  .dotnav a.active .lbl { opacity: .85; transform: translateY(-50%) translateX(0); }
+  /* below this width a label would sit on the text column, so the active one
+     stays hidden and a label shows only on hover, on a chip of page colour */
+  @media (max-width: 1140px) {
+    .dotnav a .lbl { background: var(--bg); padding: 3px 7px; border-radius: 4px; }
+    .dotnav a.active .lbl { opacity: 0; }
+    .dotnav a.active:hover .lbl { opacity: 1; }
+  }
 
   @media (max-width: 640px) {
     .about-grid { grid-template-columns: 1fr; }
     .portrait { max-width: 150px; margin: 0 auto; }
+    .pub h3 { font-size: 1.08rem; }
+    .pub--ongoing h3 { font-size: 1rem; }
     .news li { grid-template-columns: 1fr; gap: 4px; }
     .news time { padding-top: 0; }
     .entry { grid-template-columns: 1fr; }
@@ -432,9 +467,9 @@
     </a>
     <!-- CV: points at the placeholder page until files/cv.pdf exists -->
     <a href="cv.html" title="CV" aria-label="CV">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 2.6H6.6a2 2 0 0 0-2 2v14.8a2 2 0 0 0 2 2h10.8a2 2 0 0 0 2-2V7.6Z"/><path d="M14.2 2.8v3.4a1.6 1.6 0 0 0 1.6 1.6h3.4"/><path d="M8.6 12.6h6.8M8.6 16.4h6.8M8.6 8.8h2.4"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 2.6H6.6a2 2 0 0 0-2 2v14.8a2 2 0 0 0 2 2h10.8a2 2 0 0 0 2-2V7.6Z"/><path d="M14.2 2.8v3.4a1.6 1.6 0 0 0 1.6 1.6h3.4"/><path d="M10.9 12.3a2.3 3.1 0 1 0 0 4.4M12.7 11.4l2.1 6.2 2.1-6.2"/></svg>
     </a>
-    <a href="https://github.com/wonjunchoi23"target="_blank" rel="noreferrer" title="GitHub" aria-label="GitHub">
+    <a href="https://github.com/wonjunchoi23" target="_blank" rel="noreferrer" title="GitHub" aria-label="GitHub">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.4-4-2.1-6-2.6m12 5.1v-3.6a3.1 3.1 0 0 0-.9-2.4c2.9-.3 6-1.4 6-6.4a5 5 0 0 0-1.4-3.4 4.6 4.6 0 0 0-.1-3.5S17.4 1.9 15 3.5a12.2 12.2 0 0 0-6.4 0C6.2 1.9 5.2 2.2 5.2 2.2a4.6 4.6 0 0 0-.1 3.5A5 5 0 0 0 3.7 9.1c0 5 3 6.1 5.9 6.4a3.1 3.1 0 0 0-.9 2.4v3.6"/></svg>
     </a>
     <a href="https://x.com/wonjunchoi23" target="_blank" rel="noreferrer" title="X" aria-label="X">
@@ -490,8 +525,9 @@
       <div id="eduList"></div>
     </section>
 
-    <!-- Awards are in content.js but kept off the page for now.
-         Delete the `hidden` attribute below to show the section. -->
+    <!-- Awards are in content.js but kept off the page for now. To show the
+         section, delete the `hidden` attribute below and add an Awards link
+         to the #dotnav list above. -->
     <section id="awards" class="reveal" hidden>
       <h2>Awards</h2>
       <div id="awardList"></div>
@@ -515,40 +551,57 @@
 
   const el = (id) => document.getElementById(id);
   const set = (id, html) => { const n = el(id); if (n) n.innerHTML = html; };
+  // A list missing from content.js (e.g. commented out whole) renders as an
+  // empty section instead of stopping every section after it.
+  const list = (v) => Array.isArray(v) ? v : [];
 
   const ext = (url) => /^https?:/.test(url) ? ' target="_blank" rel="noreferrer"' : '';
 
-  /* trailing *, † and ‡ become superscripts; your own name is bolded and every
+  /* every *, † and ‡ becomes a superscript; your own name is bolded and every
      name listed in SITE.people becomes a link. Names are matched in one pass so
      inserted markup is never rescanned. */
   const people = S.people || {};
   const esc = (n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const nameRe = new RegExp(
-    [S.me, ...Object.keys(people)].filter(Boolean).sort((a, b) => b.length - a.length).map(esc).join('|'),
-    'g');
-  const authors = (s) => s
-    .replace(/([*†‡])/g, '<sup>$1</sup>')
-    .replace(nameRe, (n) => n === S.me
+  const names = [S.me, ...Object.keys(people)].filter(Boolean).sort((a, b) => b.length - a.length);
+  // no names, no pattern: an empty one would match between every character
+  const nameRe = names.length ? new RegExp(names.map(esc).join('|'), 'g') : null;
+  const authors = (s = '') => {
+    const marked = s.replace(/([*†‡])/g, '<sup>$1</sup>');
+    return nameRe ? marked.replace(nameRe, (n) => n === S.me
       ? `<b class="me">${n}</b>`
-      : `<a href="${people[n]}"${ext(people[n])}>${n}</a>`);
+      : `<a href="${people[n]}"${ext(people[n])}>${n}</a>`) : marked;
+  };
 
   // ---- about
-  set('aboutText', S.about.paragraphs.map(p => `<p class="lead">${p}</p>`).join(''));
+  const about = S.about || {};
+  set('aboutText', list(about.paragraphs).map(p => `<p class="lead">${p}</p>`).join(''));
 
   const fig = el('portrait');
-  if (fig && S.about.photo) {
+  if (fig && about.photo) {
     const img = new Image();
-    img.src = S.about.photo;
-    img.alt = S.about.photoAlt || '';
+    img.src = about.photo;
+    img.alt = about.photoAlt || '';
     img.addEventListener('error', () => {
-      fig.innerHTML = `<div class="portrait-ph"><span>Add your photo at<br><code>${S.about.photo}</code></span></div>`;
+      fig.innerHTML = `<div class="portrait-ph"><span>Add your photo at<br><code>${about.photo}</code></span></div>`;
     });
     fig.appendChild(img);
   }
 
   // ---- news
-  set('newsList', S.news.map(n =>
-    `<li><time>${n.date}</time><p>${n.html}</p></li>`).join(''));
+  // the newest NEWS_SHOWN items are listed; older ones fold into an "Earlier"
+  // block under them (a single leftover item isn't worth a toggle)
+  const NEWS_SHOWN = 5;
+  const newsItem = n => `<li><time>${n.date}</time><p>${n.html}</p></li>`;
+  const news = list(S.news);
+  const cut = news.length > NEWS_SHOWN + 1 ? NEWS_SHOWN : news.length;
+  set('newsList', news.slice(0, cut).map(newsItem).join(''));
+  if (cut < news.length && el('newsList')) {
+    el('newsList').insertAdjacentHTML('afterend', `
+    <details class="fold news-more">
+      <summary>Earlier</summary>
+      <ul class="news">${news.slice(cut).map(newsItem).join('')}</ul>
+    </details>`);
+  }
 
   // ---- publications
   // published papers are listed directly; `ongoing` ones fold into an
@@ -563,12 +616,13 @@
         ? `${p.links && p.links.length ? '<span class="sep sep--award">|</span>' : ''}<span class="award"><span class="star">☆</span>${p.award}</span>`
         : ''}</span>
     </article>`;
-  const done = S.publications.filter(p => !p.ongoing);
-  const review = S.publications.filter(p => p.ongoing);
+  const pubs = list(S.publications);
+  const done = pubs.filter(p => !p.ongoing);
+  const review = pubs.filter(p => p.ongoing);
   set('pubList', done.map(pub).join('')
     + (review.length ? `
-    <details class="pub-more">
-      <summary>Under review<span class="hint">(click to expand)</span></summary>
+    <details class="fold pub-more">
+      <summary>Under review</summary>
       ${review.map(pub).join('')}
     </details>` : '')
     + (S.pubLegend ? `<p class="pub-note pub-legend">${authors(S.pubLegend)}</p>` : ''));
@@ -582,12 +636,15 @@
       ${e.meta ? `<p class="meta">${e.meta}</p>` : ''}
     </div>`).join('');
 
-  set('eduList', entries(S.education));
-  set('awardList', entries(S.awards));
+  set('eduList', entries(list(S.education)));
+  set('awardList', entries(list(S.awards)));
 })();
 </script>
 
 <script>
+/* Background graph + collapsing header. They share one script because the
+   graph fades out of a "clearance" ellipse that follows the header as it
+   collapses. */
 (() => {
   const canvas = document.getElementById('bg');
   const ctx = canvas.getContext('2d');
@@ -619,28 +676,42 @@
   intros.forEach(el => el.addEventListener('animationend', () => el.classList.remove('intro'), { once: true }));
   setTimeout(dropIntro, 2400);   // in case animationend never lands
 
-  const SMALL = 45;                       // collapsed name size, px
-  const PIN_TOP = 31;                     // gap above the name once pinned
-  let bigPx = 74, extraH = 0, padTop0 = 240, barH = 80, collapse = 1, prog = 0;
+  const SMALL = 30;                       // collapsed name size, px
+  const PIN_TOP = 14;                     // gap above the name once pinned
+  const LINKS_GAP = 27;                   // gap above the icon row in the hero (CSS .links matches)
+  const LINKS_PIN_GAP = 4;                // ...and once pinned, when the row stays under the name
+  const LINKS_ROW = 0.76;                 // pinned icon scale, beside the name
+  const LINKS_STACK = 0.82;               // pinned icon scale, under the name (narrow screens)
+  const ICON_INSET = 11;                  // blank margin inside an icon's 50px hit box: (50 - 28) / 2
+  let bigPx = 74, extraH = 0, padTop0 = 240, barH = 60, collapse = 1, prog = 0;
+  /* Pinned layout, set by measureHeader(). Where name and icons fit on one
+     line (`row`), the name slides to the left edge of the text column and the
+     icons to its right edge; otherwise both stay centred, icons underneath. */
+  let row = false, nameDX = 0, linksDX = 0, linksDY = 0, linksScale = LINKS_STACK, halfSpan = 0;
 
   /* Paint the header at progress v (0 = full hero, 1 = pinned bar).
      Returns the bar backdrop's alpha, which the canvas reuses. */
   function paint(v) {
     nameEl.style.fontSize = lerp(bigPx, SMALL, v) + 'px';
     nameEl.style.letterSpacing = lerp(-0.045 * bigPx, -0.02 * SMALL, v) + 'px';
+    nameEl.style.transform = 'translateX(' + (nameDX * v) + 'px)';
 
     extraEl.style.opacity = clamp01(1 - v * 2.2);
     extraEl.style.height = lerp(extraH, 0, clamp01(v * 1.5)) + 'px';
 
-    linksEl.style.marginTop = lerp(27, 8, v) + 'px';
-    linksEl.style.transform = 'scale(' + lerp(1, 0.88, v) + ')';
+    linksEl.style.marginTop = lerp(LINKS_GAP, LINKS_PIN_GAP, v) + 'px';
+    linksEl.style.transform = 'translate(' + (linksDX * v) + 'px,' + (linksDY * v) + 'px) scale(' + lerp(1, linksScale, v) + ')';
 
     brand.style.paddingTop = lerp(padTop0, PIN_TOP, v) + 'px';
-    brand.style.paddingBottom = lerp(0, 16, v) + 'px';
 
     const barA = clamp01((v - 0.62) / 0.38);
     barBg.style.opacity = barA;
-    if (hint) hint.style.opacity = clamp01(1 - v * 4);
+    if (hint) {
+      hint.style.opacity = clamp01(1 - v * 4);
+      // gone by v = 0.25: hide it outright too, or the invisible link keeps
+      // catching clicks meant for the content scrolling under it
+      hint.style.visibility = v >= 0.25 ? 'hidden' : '';
+    }
     return barA;
   }
 
@@ -652,17 +723,41 @@
     extraEl.style.opacity = '1';
     nameEl.style.fontSize = bigPx + 'px';
     nameEl.style.letterSpacing = (-0.045 * bigPx) + 'px';
-    linksEl.style.marginTop = '27px';
+    nameEl.style.transform = 'none';
+    linksEl.style.marginTop = LINKS_GAP + 'px';
     linksEl.style.transform = 'none';
     brand.style.paddingTop = '0px';
-    brand.style.paddingBottom = '0px';
 
     extraH = extraEl.offsetHeight;
     padTop0 = Math.max((H - brand.offsetHeight) / 2, 24);
 
+    /* Pinned layout. Lay the header out collapsed with no offsets, then read
+       where things fall: offset* ignore transforms, so the numbers hold even
+       while the intro animation is still running. The header is fixed at 0,0,
+       so they are viewport coordinates. */
+    row = false; nameDX = linksDX = linksDY = 0; linksScale = LINKS_STACK;
     paint(1);
-    barH = brand.offsetHeight;
+    const nW = nameEl.offsetWidth, nMid = nameEl.offsetTop + nameEl.offsetHeight / 2;
+    const lW = linksEl.offsetWidth, lH = linksEl.offsetHeight, lT = linksEl.offsetTop;
+    const col = document.querySelector('.sheet > section');   // its box is the text column
+    const cr = col ? col.getBoundingClientRect() : { left: 0, right: 0 };
+    row = cr.right - cr.left >= nW + lW * LINKS_ROW + 28;
+    if (row) {
+      linksScale = LINKS_ROW;
+      nameDX = cr.left - nameEl.offsetLeft;
+      // right edge of the last glyph (not of its hit box) on the column's edge
+      linksDX = cr.right + ICON_INSET * linksScale - (linksEl.offsetLeft + lW / 2 + lW * linksScale / 2);
+      // centred on the name; +1 because lowercase sits a touch below the line box's centre
+      linksDY = nMid + 1 - lH * linksScale / 2 - lT;
+      halfSpan = (cr.right - cr.left) / 2;
+      barH = Math.round(nMid * 2);
+    } else {
+      halfSpan = 0;
+      barH = Math.round(lT + lH * linksScale + 10);
+    }
+    paint(1);
     barBg.style.height = (barH + 22) + 'px';   // +22 so the fade sits clear of the icons
+    document.documentElement.style.setProperty('--bar-h', barH + 'px');   // html scroll-padding-top
 
     /* Pin the spacer to innerHeight rather than leaving it at 100svh: the two
        disagree on mobile, and the sheet has to clear exactly the distance we
@@ -855,8 +950,10 @@
     clearStrength = 1 - barA;
     clearCY = lerp(H / 2, barH / 2, prog);
     const rx = Math.min(W * 0.42, 580);
-    clearRX = lerp(rx, rx * 0.5, prog);
-    clearRY = lerp(Math.min(H * 0.40, 260), barH * 0.85, prog);
+    // on one line the pinned header spans the whole text column, so the
+    // ellipse widens to cover it instead of narrowing
+    clearRX = lerp(rx, row ? Math.max(rx, halfSpan * 1.7) : rx * 0.5, prog);
+    clearRY = lerp(Math.min(H * 0.40, 260), Math.max(barH * 0.85, 70), prog);
   }
 
   function resize() {
@@ -872,20 +969,22 @@
   }
 
   let last = performance.now();
-  let running = true;
+  let rafId = 0;   // the one pending frame (0 = stopped)
   function frame(now) {
-    const dt = Math.min((now - last) / 16.67, 3);
+    const dt = Math.min(Math.max((now - last) / 16.67, 0), 3);
     last = now;
     ctx.clearRect(0, 0, W, H);
     graph.step(dt);
     graph.draw();
-    if (running) requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
   }
 
-  // don't burn battery on a hidden tab
+  /* Don't burn battery on a hidden tab. A hidden tab's pending frame is paused,
+     not dropped, so cancel it: left alone it would fire next to the restarted
+     loop when the tab comes back, adding one more loop per tab switch. */
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) running = false;
-    else if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+    if (document.hidden) { cancelAnimationFrame(rafId); rafId = 0; }
+    else if (!rafId) { last = performance.now(); rafId = requestAnimationFrame(frame); }
   });
 
   /* Mobile browsers fire resize every time the URL bar slides away. Re-laying
@@ -899,25 +998,12 @@
   window.addEventListener('pointermove', (e) => {
     pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
   });
-  window.addEventListener('pointerleave', () => { pointer.active = false; });
-
-  // reveal sections as they come into view
-  const revealables = document.querySelectorAll('.reveal');
-  const revealAll = () => revealables.forEach(el => el.classList.add('in'));
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      }
-    }, { rootMargin: '0px 0px -12% 0px' });
-    revealables.forEach(el => io.observe(el));
-    setTimeout(revealAll, 2500);   // never leave text stuck at opacity 0
-  } else {
-    revealAll();
-  }
+  // pointerleave doesn't bubble, so it never reaches window; pointerout does,
+  // with no relatedTarget when the pointer leaves the page or a touch ends
+  window.addEventListener('pointerout', (e) => { if (!e.relatedTarget) pointer.active = false; });
 
   resize();
-  requestAnimationFrame(frame);
+  rafId = requestAnimationFrame(frame);
   // the header is measured from rendered text, so re-measure once the web font lands
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => { measureHeader(); onScroll(); });
@@ -926,24 +1012,77 @@
 </script>
 
 <script>
+/* Scroll reveal: each section fades in as it comes into view. The hiding CSS
+   only applies under html.js, so text is never hidden without scripting, and
+   this runs on its own so an error elsewhere can't leave sections invisible. */
+(() => {
+  const revealables = document.querySelectorAll('.reveal');
+  const revealAll = () => revealables.forEach(el => el.classList.add('in'));
+  if (!('IntersectionObserver' in window)) { revealAll(); return; }
+
+  let alive = false;   // the observer reports every target once right after observe()
+  const io = new IntersectionObserver((entries) => {
+    alive = true;
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }
+  }, { rootMargin: '0px 0px -12% 0px' });
+  revealables.forEach(el => io.observe(el));
+
+  /* Safety net: if the observer never reports at all, show everything rather
+     than leave text stuck at opacity 0. Only then: revealing on a plain timer
+     fades sections in off-screen before anyone scrolls to them. A hidden tab
+     gets no observer callbacks, so the clock starts once the tab is visible. */
+  const arm = () => setTimeout(() => { if (!alive) revealAll(); }, 2500);
+  if (document.hidden) document.addEventListener('visibilitychange', arm, { once: true });
+  else arm();
+})();
+
 /* Dot-rail nav: fade in once you scroll past the hero, and light up the dot
-   for whichever section is currently centred in the viewport. */
+   of the section at the centre of the viewport, with two exceptions:
+   - scrolled to the very bottom, the last section wins: on a tall screen it
+     is too short to ever reach the centre;
+   - a dot (or the Scroll hint) names its section outright, so it stays lit
+     even when the page bottoms out before that section reaches the centre,
+     until the reader's own next scroll, key press or click. */
 (() => {
   const nav = document.getElementById('dotnav');
   if (!nav) return;
   const links = nav.querySelectorAll('a[data-sec]');
-  const setActive = (id) => links.forEach(a => a.classList.toggle('active', a.dataset.sec === id));
+  const sections = [...document.querySelectorAll('main section[id]:not([hidden])')];
+  const root = document.documentElement;
+  let chosen = null;   // section picked from the nav
 
-  const onScroll = () => nav.classList.toggle('in', window.scrollY > window.innerHeight * 0.45);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  const centred = () => {
+    if (window.innerHeight + window.scrollY >= root.scrollHeight - 2) {
+      return sections.length ? sections[sections.length - 1].id : null;
+    }
+    const mid = window.innerHeight / 2;
+    let id = null;
+    for (const s of sections) if (s.getBoundingClientRect().top <= mid) id = s.id;
+    return id;
+  };
+  const update = () => {
+    nav.classList.toggle('in', window.scrollY > window.innerHeight * 0.45);
+    const id = chosen || centred();
+    links.forEach(a => a.classList.toggle('active', a.dataset.sec === id));
+  };
 
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    document.querySelectorAll('main section[id]:not([hidden])').forEach(s => io.observe(s));
-  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    const id = a && a.getAttribute('href').slice(1);
+    if (sections.some(s => s.id === id)) { chosen = id; update(); }
+  });
+  const release = (e) => {
+    // pressing a dot fires mousedown/keydown before its click: not a hand-off
+    if ((e.type === 'mousedown' || e.type === 'keydown') && e.target.closest?.('a[href^="#"]')) return;
+    if (chosen) { chosen = null; update(); }
+  };
+  for (const t of ['wheel', 'touchstart', 'keydown', 'mousedown']) window.addEventListener(t, release, { passive: true });
+
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();
 </script>
 <script data-goatcounter="https://wonjunchoi23.goatcounter.com/count"

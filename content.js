@@ -5,14 +5,18 @@
  * a degree or an award. index.html renders whatever it finds here — there is
  * no build step, so just edit, save and reload.
  *
- * Every `html`, `what`, `meta` and `authors` field accepts raw HTML, so you
- * can drop <a href="...">links</a> straight into the text.
+ * Every text field (`html`, `title`, `authors`, `venue`, `award`, `what`,
+ * `meta`, ...) is inserted as raw HTML, so you can drop <a href="...">links</a>
+ * straight into the text. External links take target="_blank" rel="noreferrer";
+ * `url`, `orgUrl` and `links[].url` get them automatically when they start
+ * with http.
  *
  * In `authors`, mark people with trailing symbols and they are superscripted
  * automatically. Your own name (SITE.me) is bolded automatically, and names
  * listed in SITE.people are linked.
  *     *  equal contribution
  *     †  corresponding author
+ *     ‡  also superscripted; explain it in `pubLegend` if you use it
  * ========================================================================== */
 
 window.SITE = {
@@ -128,7 +132,8 @@ window.SITE = {
       ],
     },
     {
-      // `ongoing: true` renders the whole entry in a light grey (see index.html).
+      // `ongoing: true` greys the entry out and moves it into the collapsed
+      // "Under review" list below the published papers.
       title: 'KV Cache Compression',
       authors: 'Yerim Kim, Wonjun Choi, Yukyung Lee, Susik Yoon†',
       ongoing: true,
@@ -174,7 +179,8 @@ window.SITE = {
 
   /* --------------------------------------------------------------- awards *
    * Kept here but not currently shown. To put the section back on the page,
-   * delete the `hidden` attribute from <section id="awards"> in index.html.
+   * delete the `hidden` attribute from <section id="awards"> in index.html
+   * and add an Awards link to the #dotnav list there.
    */
   awards: [
     {
